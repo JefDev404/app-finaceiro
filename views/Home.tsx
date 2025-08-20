@@ -1,50 +1,30 @@
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-
-import {
-    createStaticNavigation,
-    useNavigation,
-  } from '@react-navigation/native';
-  import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import FinanceData from '../components/FinanceData';
 
 export default function Home(){
     const navigation = useNavigation();
     return(
         <View style={styles.bloco}>
-                <Text style={styles.Texto}>Seja bem Vindo</Text>
+            <Image source={require('../assets/logo.png')} style={styles.logo} />
+            <Text style={styles.title}>App Financeiro</Text>
+            <Text style={styles.Texto}>Seja bem-vindo ao seu simulador financeiro!</Text>
 
-                <TouchableOpacity 
-                    style={styles.btn}
-                    onPress={()=>navigation.navigate('Itanhaem' as never)}
-                >
-                    <Text style={styles.textoBtn}>Itanhaém</Text>
-                </TouchableOpacity>
+            <FinanceData />
 
+            <TouchableOpacity 
+                style={styles.btn}
+                onPress={() => navigation.navigate('Investment' as never)}
+            >
+                <Text style={styles.textoBtn}>Simulador de Investimento</Text>
+            </TouchableOpacity>
 
-                    <TouchableOpacity 
-                    style={styles.btn}
-                    onPress={()=>navigation.navigate('Mongagua' as never)}
-                >
-                    <Text style={styles.textoBtn}>Mongagua</Text>
-                </TouchableOpacity>
-
-                          <TouchableOpacity 
-                    style={styles.btn}
-                    onPress={()=>navigation.navigate('Peruibe' as never)}
-                >
-                    <Text style={styles.textoBtn}>Peruibe</Text>
-                </TouchableOpacity>
-                
-                
-                <TouchableOpacity 
-                    style={styles.btn}
-                    onPress={()=>navigation.navigate('Itariri' as never)}
-                >
-                    <Text style={styles.textoBtn}>Itariri</Text>
-                </TouchableOpacity>
-
-                 
-
-                
+            <TouchableOpacity 
+                style={styles.btn}
+                onPress={() => navigation.navigate('Financing' as never)}
+            >
+                <Text style={styles.textoBtn}>Simulador de Financiamento</Text>
+            </TouchableOpacity>
         </View>
     );
 } 
@@ -53,22 +33,35 @@ const styles = StyleSheet.create({
     bloco:{
         flex:1,
         alignItems:'center',
-        justifyContent:'center'
+        justifyContent:'center',
+        padding: 20
+    },
+    logo: {
+        width: 150,
+        height: 150,
+        marginBottom: 20,
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        marginBottom: 10,
     },
     Texto:{
-        fontSize:30
+        fontSize: 16,
+        marginBottom: 30,
+        textAlign: 'center',
     },
     btn:{
        backgroundColor:"#5599AA",
        width:'80%',
-       padding:10,
-       marginBottom:20,
-       marginTop: 20,
-       borderRadius:20
+       padding:15,
+       marginBottom:15,
+       borderRadius:10
     },
     textoBtn:{
         color:"#FFF",
-        fontSize:30,
-        textAlign:'center'
+        fontSize:16,
+        textAlign:'center',
+        fontWeight: 'bold',
     }
 });
